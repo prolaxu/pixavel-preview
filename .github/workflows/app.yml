@@ -1,0 +1,55 @@
+name: App
+# Tests on every push, and an APK under Releases for every tag.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib test
+      - run: flutter test
+
+  apk:
+    name: APK
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 17 }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - name: Take the key out of the secrets
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          KEY: ${{ secrets.ANDROID_KEY }}
+          PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          test -n "$KEY"
+          echo "$KEY" | base64 -d > "$RUNNER_TEMP/key.jks"
+          printf 'storeFile=%s\nalias=preview\npassword=%s\n' "$RUNNER_TEMP/key.jks" "$PASSWORD" > android/key.properties
+      - run: flutter build apk --release
+      - run: mv build/app/outputs/flutter-apk/app-release.apk pixavel-preview.apk
+      - name: Whose signature is on it
+        run: $(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)/apksigner verify --print-certs pixavel-preview.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: pixavel-preview, path: pixavel-preview.apk }
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" pixavel-preview.apk --title "Pixavel Preview $GITHUB_REF_NAME" --notes "Download pixavel-preview.apk on your Android phone and open it."
