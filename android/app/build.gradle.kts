@@ -22,6 +22,11 @@ android {
             }
         }
     }
+    // Android's lint crashes by itself on the Java of a plugin (NoSuchMethodError in
+    // JavaDocParser) and takes the build with it. Try without this after an update.
+    lint {
+        checkReleaseBuilds = false
+    }
     namespace = "dev.pixavel.pixavel_preview"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
