@@ -2,7 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:pixavel_camera/pixavel_camera.dart';
 import 'package:pixavel_kit/pixavel_kit.dart';
+import 'package:pixavel_maps/pixavel_maps.dart';
+import 'package:pixavel_scanner/pixavel_scanner.dart';
+import 'package:pixavel_video/pixavel_video.dart';
 
 /// Something wrong on the server, for whoever is writing the page.
 class Problem {
@@ -28,7 +32,16 @@ class Problem {
 /// Asks the server every second whether a page has changed. The server needs nothing for
 /// that but to run.
 class PreviewHost extends KitHost {
-  PreviewHost(super.server, {super.session, super.client, this.every = const Duration(seconds: 1)});
+  PreviewHost(super.server, {super.session, super.client, this.every = const Duration(seconds: 1)})
+    : super(plugins: known);
+
+  /// The pieces this app can draw besides Pixavel's own. Add yours.
+  static const known = <PixavelPlugin>[
+    PixavelCamera(),
+    PixavelMaps(appId: 'dev.pixavel.pixavel_preview'),
+    PixavelScanner(),
+    PixavelVideo(),
+  ];
 
   final Duration every;
 

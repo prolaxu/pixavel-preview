@@ -73,5 +73,9 @@
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>To show the pages your computer serves.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>For pages that take a photo or scan a code.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>For pages that send a photo.</string>
 </dict>
 </plist>

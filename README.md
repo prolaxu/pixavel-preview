@@ -24,7 +24,7 @@ Type the address it shows into the app. Phone and computer have to be on the sam
 - The button at the right edge opens any page by its name, with params such as `id=7`, starts over, or goes to
   another server.
 - A Laravel project that only has some pages, and no whole app, gets a list of them.
-- Pages that need your own widgets show nothing in their place here. Add your plugins to
+- Photos, maps, the scanner and videos work here. Widgets of your own do not: add your plugins to
   [`PreviewHost`](lib/preview_host.dart) and build the app yourself.
 
 This app is for writing pages. It also talks to servers without HTTPS, so do not sign in to a real shop with it in
