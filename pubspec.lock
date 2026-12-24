@@ -646,58 +646,52 @@ packages:
     source: hosted
     version: "7.3.0"
   pixavel:
-    dependency: "direct overridden"
+    dependency: transitive
     description:
-      path: "."
-      ref: pixavel
-      resolved-ref: "2adec5c9deea7f67edebcce0fe48a6feae6ba4fb"
-      url: "https://github.com/prolaxu/pixavel-dart"
-    source: git
+      name: pixavel
+      sha256: "79b7f4f68b30881550aa6094b7b2a44da9b65ef2f5c10d6f64f5291e47739e95"
+      url: "https://pub.dev"
+    source: hosted
     version: "0.2.0"
   pixavel_camera:
     dependency: "direct main"
     description:
-      path: "addons/pixavel_camera"
-      ref: pixavel
-      resolved-ref: "2adec5c9deea7f67edebcce0fe48a6feae6ba4fb"
-      url: "https://github.com/prolaxu/pixavel-dart"
-    source: git
+      name: pixavel_camera
+      sha256: "1de803e089d761e4e22f7b34d561621016254122c89fc4d7d29d1acf9f65ff4b"
+      url: "https://pub.dev"
+    source: hosted
     version: "0.1.0"
   pixavel_kit:
     dependency: "direct main"
     description:
-      path: kit
-      ref: pixavel
-      resolved-ref: "2adec5c9deea7f67edebcce0fe48a6feae6ba4fb"
-      url: "https://github.com/prolaxu/pixavel-dart"
-    source: git
+      name: pixavel_kit
+      sha256: "49d8bfd887db5c80f0edf83bfb3cd9654fc949f246f7a154a724d4cc0ac1684a"
+      url: "https://pub.dev"
+    source: hosted
     version: "0.2.0"
   pixavel_maps:
     dependency: "direct main"
     description:
-      path: "addons/pixavel_maps"
-      ref: pixavel
-      resolved-ref: "2adec5c9deea7f67edebcce0fe48a6feae6ba4fb"
-      url: "https://github.com/prolaxu/pixavel-dart"
-    source: git
+      name: pixavel_maps
+      sha256: "62ca11afeb1d4b3e9911053c805ffd6b4623153813447d89ddeaac3bba05157f"
+      url: "https://pub.dev"
+    source: hosted
     version: "0.1.0"
   pixavel_scanner:
     dependency: "direct main"
     description:
-      path: "addons/pixavel_scanner"
-      ref: pixavel
-      resolved-ref: "2adec5c9deea7f67edebcce0fe48a6feae6ba4fb"
-      url: "https://github.com/prolaxu/pixavel-dart"
-    source: git
+      name: pixavel_scanner
+      sha256: d79e735b0fa9c95b2d1c7cab112f3ba3037cfc126afa0889e06634df79608f37
+      url: "https://pub.dev"
+    source: hosted
     version: "0.1.0"
   pixavel_video:
     dependency: "direct main"
     description:
-      path: "addons/pixavel_video"
-      ref: pixavel
-      resolved-ref: "2adec5c9deea7f67edebcce0fe48a6feae6ba4fb"
-      url: "https://github.com/prolaxu/pixavel-dart"
-    source: git
+      name: pixavel_video
+      sha256: "22ae241fdd6ccdc232f99109024819806531b15d9b10547f2c44d8a7f6e8264e"
+      url: "https://pub.dev"
+    source: hosted
     version: "0.1.0"
   platform:
     dependency: transitive
